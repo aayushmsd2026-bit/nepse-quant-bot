@@ -29,8 +29,8 @@
      "points": 7
     }
    ],
-   "days_left": 10,
-   "status": "open: judged in 10 trading days"
+   "days_left": 9,
+   "status": "open: judged in 9 trading days"
   },
   {
    "signal": "2026-11-30",
@@ -61,8 +61,8 @@
      "points": 8
     }
    ],
-   "days_left": 13,
-   "status": "open: judged in 13 trading days"
+   "days_left": 12,
+   "status": "open: judged in 12 trading days"
   }
  ]
 }
