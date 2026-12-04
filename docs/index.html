@@ -35,7 +35,7 @@
 </header>
 
 <nav class="subnav"><div class="wrap">
-  <a href="#overview">Overview</a><a href="#holdings">Holdings</a><a href="#brain">Bot's brain</a><a href="#nepal">NEPSE patterns</a><a href="#quick">Quick trades</a><a href="#charts">Chart picks</a><a href="#robust">Robustness</a><a href="#rlog">Research log</a>
+  <a href="#overview">Overview</a><a href="#performance">Performance</a><a href="#holdings">Holdings</a><a href="#brain">Bot's brain</a><a href="#nepal">NEPSE patterns</a><a href="#quick">Quick trades</a><a href="#charts">Chart picks</a><a href="#robust">Robustness</a><a href="#rlog">Research log</a>
   <a href="#log">Activity log</a><a href="#trades">Trades</a><a href="#costs">Costs</a><a href="#how">How it works</a>
 </div></nav>
 
@@ -45,10 +45,34 @@
     <div class="seg pf" id="pfSeg" role="tablist" aria-label="Choose portfolio"></div>
     <span class="pfnote" id="pfNote"></span>
   </div>
-  <div class="banner" id="modeBanner"></div>
 
-  <!-- ===================== OVERVIEW -->
-  <section id="overview">
+  <!-- ===================== SIMPLE OVERVIEW -->
+  <section id="overview" class="ov">
+    <div class="card ovhero">
+      <div class="ovlab" id="ovLabel">—</div>
+      <div class="ovval" id="ovValue">—</div>
+      <div class="ovchg" id="ovChange"></div>
+      <div class="ovbar"><span id="ovBarInv"></span></div>
+      <div class="ovsplit" id="ovSplit"></div>
+    </div>
+    <div class="ovgrid">
+      <div class="card">
+        <h3>Where the money is</h3>
+        <div id="ovHold"></div>
+      </div>
+      <div class="card">
+        <h3>What happens next</h3>
+        <ul class="ovnext" id="ovNext"></ul>
+      </div>
+    </div>
+    <p class="ovmore"><a href="#performance">Performance, charts and full details ↓</a></p>
+  </section>
+
+  <!-- ===================== PERFORMANCE (details) -->
+  <section id="performance">
+    <div class="plate" data-plate="performance"></div>
+    <h2>Performance</h2>
+    <div class="banner" id="modeBanner"></div>
     <div class="kpis">
       <div class="kpi big">
         <label>Portfolio value <i class="tip" data-tip="Cash + current market value of all shares the bot owns.">?</i></label>

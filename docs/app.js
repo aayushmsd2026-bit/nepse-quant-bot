@@ -27,6 +27,7 @@ const PLATES = {
   quick: [216, [["Jasper Red", "#eb5324"], ["Green", "#489b6e"], ["Black", "#111314"]]],
   charts: [182, [["Raw Sienna", "#bb7125"], ["Vandyke Brown", "#4b3317"], ["Deep Indigo", "#051230"]]],
   rlog: [303, [["Naples Yellow", "#fbe6a0"], ["Peach Red", "#f15a30"], ["Deep Slate Olive", "#253122"], ["Neutral Gray", "#b6bfc1"]]],
+  performance: [139, [["Salvia Blue", "#97acc8"], ["Deep Indigo", "#051230"], ["Neutral Gray", "#b6bfc1"]]],
   robust: [247, [["Raw Sienna", "#bb7125"], ["Apricot Yellow", "#ffdd00"], ["Benzol Green", "#00978d"], ["Deep Lyons Blue", "#1c4286"]]],
 };
 function plates() {
@@ -84,7 +85,48 @@ function render() {
     B.className = "banner bt";
     B.innerHTML = `<b>⟲ Historical simulation.</b> What the <i>exact same bot</i> would have done since <b>${S.inception}</b>, deciding each day with only the data available at that time. Covers the COVID shutdown, the 2020–21 mania, the 2022–23 crash and the September 2025 shutdown. The model was designed on data up to <b>${META.split}</b>; everything after is an unseen <b>hold-out test</b>. This is one of four tested start dates; see <a href="#robust">Robustness</a> for the range and the caveats.`;
   }
-  kpis(S); story(S); record(S); equityChart(S); holdings(S); orders(S); brain(S); weightChart(S); terminal(S); trades(S); fees(S);
+  overview(S); kpis(S); story(S); record(S); equityChart(S); holdings(S); orders(S); brain(S); weightChart(S); terminal(S); trades(S); fees(S);
+}
+
+function overview(S) {
+  const M = S.metrics || {}, eq = M.equity ?? S.start_capital, E = S.equity || [], last = E.at(-1) || {};
+  const live = mode === "live", name = DATA.meta?.name || "Portfolio";
+  $("#ovLabel").textContent = `${name} portfolio · ${live ? "live paper trading" : "historical simulation"} · as of ${last.date ? fmtDate(last.date) : "—"}`;
+  countUp($("#ovValue"), eq, v => rs(v));
+  const gain = eq - S.start_capital, gp = gain / S.start_capital * 100;
+  const n0 = E.find(e => e.nepse)?.nepse, n1 = last.nepse, np = n0 && n1 ? (n1 / n0 - 1) * 100 : null;
+  $("#ovChange").innerHTML = `<b class="${cls(gain)}">${gain >= 0 ? "+" : "−"}${rs(Math.abs(gain))} (${pct(gp, 2)})</b> since ${fmtDate(S.inception)} on ${rs(S.start_capital)}`
+    + (np != null ? ` · NEPSE ${pct(np, 2)} over the same time` : "");
+  const inv = Math.max(0, eq - S.cash), P = [...(S.positions || [])].sort((a, b) => b.value - a.value);
+  setTimeout(() => $("#ovBarInv").style.width = `${inv / eq * 100}%`, 50);
+  $("#ovSplit").innerHTML = `<span><b>${rs(inv)}</b> in ${P.length} stock${P.length === 1 ? "" : "s"} (${(inv / eq * 100).toFixed(0)}%)</span><span><b>${rs(S.cash)}</b> cash (${(S.cash / eq * 100).toFixed(0)}%)</span>`;
+
+  const mx = Math.max(...P.map(p => p.value), S.cash, 1);
+  $("#ovHold").innerHTML = (P.length ? P.map(p => `<div class="ovrow"><div class="sy">${p.sym}<small>${esc(p.sector || "")}</small></div>
+      <div class="wb" title="${(p.value / eq * 100).toFixed(1)}% of the portfolio"><span style="width:${p.value / mx * 100}%"></span></div>
+      <div class="v">${rs(p.value)} <small class="muted">${(p.value / eq * 100).toFixed(0)}%</small></div>
+      <div class="p ${cls(p.pnl_pct)}">${pct(p.pnl_pct, 1)}</div></div>`).join("")
+    : `<div class="muted" style="padding:8px 0">No stocks owned yet.</div>`)
+    + `<div class="ovrow cash"><div class="sy">Cash<small>not invested</small></div><div class="wb"><span style="width:${S.cash / mx * 100}%"></span></div><div class="v">${rs(S.cash)} <small class="muted">${(S.cash / eq * 100).toFixed(0)}%</small></div><div class="p"></div></div>`;
+
+  const L = [], pend = (S.pending || []).filter(o => !o.quiet);
+  const buys = pend.filter(o => o.side === "BUY"), sells = pend.filter(o => o.side === "SELL");
+  if (buys.length || sells.length) {
+    if (sells.length) L.push(["🔴", `<b>Sell at the next session:</b> ${sells.map(o => `${o.sym} (${num(o.qty)} shares)`).join(", ")}.`]);
+    if (buys.length) L.push(["🟢", `<b>Buy at the next session:</b> ${buys.map(o => `${o.sym} (${num(o.qty)})`).join(", ")}.`]);
+  } else {
+    L.push(["✋", `<b>No trades planned.</b> The bot is holding${P.length ? " its current stocks" : ""}.`]);
+  }
+  const rv = P.filter(p => p.review_in != null).sort((a, b) => a.review_in - b.review_in);
+  if (rv.length) {
+    const d0 = rv[0].review_in, due = rv.filter(p => p.review_in === d0).map(p => p.sym);
+    L.push(["📅", `<b>Next review ${d0 === 0 ? "today" : `in ${d0} trading day${d0 === 1 ? "" : "s"}`}:</b> ${due.join(", ")}. Each stock is kept if it still ranks in the better half, otherwise replaced.`]);
+  }
+  const settling = P.filter(p => !p.settled).length;
+  if (settling) L.push(["🔒", `<b>${settling} stock${settling === 1 ? "" : "s"} still settling</b> (T+2), so ${settling === 1 ? "it" : "they"} can't be sold yet.`]);
+  if (live) L.push(["⏱", `The bot checks again after the next market close (around 4:45 PM Nepal time). Last run: ${esc(META.updated)}.`]);
+  else L.push(["ℹ️", `This is the end state of the historical simulation. Switch to <b>Live</b> at the top for the real experiment.`]);
+  $("#ovNext").innerHTML = L.map(([i, t]) => `<li><i>${i}</i>${t}</li>`).join("");
 }
 
 function countUp(el, to, fmt) {
