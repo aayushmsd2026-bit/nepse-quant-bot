@@ -29,8 +29,8 @@
      "points": 7
     }
    ],
-   "days_left": 9,
-   "status": "open: judged in 9 trading days"
+   "days_left": 8,
+   "status": "open: judged in 8 trading days"
   },
   {
    "signal": "2026-11-30",
@@ -61,8 +61,40 @@
      "points": 8
     }
    ],
-   "days_left": 12,
-   "status": "open: judged in 12 trading days"
+   "days_left": 11,
+   "status": "open: judged in 11 trading days"
+  },
+  {
+   "signal": "2026-12-07",
+   "picks": [
+    {
+     "sym": "GBIME",
+     "close": 281.5,
+     "points": 8
+    },
+    {
+     "sym": "ADBL",
+     "close": 358.0,
+     "points": 8
+    },
+    {
+     "sym": "SBI",
+     "close": 428.0,
+     "points": 8
+    },
+    {
+     "sym": "PCBL",
+     "close": 281.2,
+     "points": 7
+    },
+    {
+     "sym": "NBL",
+     "close": 314.8,
+     "points": 7
+    }
+   ],
+   "days_left": 16,
+   "status": "open: judged in 16 trading days"
   }
  ]
 }
