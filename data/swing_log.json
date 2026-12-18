@@ -80,8 +80,8 @@
      "points": 8
     }
    ],
-   "days_left": 3,
-   "status": "open: judged in 3 trading days"
+   "days_left": 2,
+   "status": "open: judged in 2 trading days"
   },
   {
    "signal": "2026-12-07",
@@ -112,8 +112,8 @@
      "points": 7
     }
    ],
-   "days_left": 8,
-   "status": "open: judged in 8 trading days"
+   "days_left": 7,
+   "status": "open: judged in 7 trading days"
   },
   {
    "signal": "2026-12-14",
@@ -144,8 +144,8 @@
      "points": 6
     }
    ],
-   "days_left": 13,
-   "status": "open: judged in 13 trading days"
+   "days_left": 12,
+   "status": "open: judged in 12 trading days"
   }
  ]
 }
