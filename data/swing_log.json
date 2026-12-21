@@ -80,8 +80,8 @@
      "points": 8
     }
    ],
-   "days_left": 2,
-   "status": "open: judged in 2 trading days"
+   "days_left": 1,
+   "status": "open: judged in 1 trading day"
   },
   {
    "signal": "2026-12-07",
@@ -112,8 +112,8 @@
      "points": 7
     }
    ],
-   "days_left": 7,
-   "status": "open: judged in 7 trading days"
+   "days_left": 6,
+   "status": "open: judged in 6 trading days"
   },
   {
    "signal": "2026-12-14",
@@ -144,8 +144,40 @@
      "points": 6
     }
    ],
-   "days_left": 12,
-   "status": "open: judged in 12 trading days"
+   "days_left": 11,
+   "status": "open: judged in 11 trading days"
+  },
+  {
+   "signal": "2026-12-21",
+   "picks": [
+    {
+     "sym": "BHCL",
+     "close": 586.0,
+     "points": 7
+    },
+    {
+     "sym": "NIMB",
+     "close": 217.0,
+     "points": 7
+    },
+    {
+     "sym": "SAHAS",
+     "close": 771.4,
+     "points": 7
+    },
+    {
+     "sym": "UNHPL",
+     "close": 386.0,
+     "points": 7
+    },
+    {
+     "sym": "MSHL",
+     "close": 551.0,
+     "points": 7
+    }
+   ],
+   "days_left": 16,
+   "status": "open: judged in 16 trading days"
   }
  ]
 }
