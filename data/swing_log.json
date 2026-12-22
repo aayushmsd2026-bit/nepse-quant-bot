@@ -57,31 +57,50 @@
     {
      "sym": "LSL",
      "close": 275.0,
-     "points": 8
+     "points": 8,
+     "gross": 0.48,
+     "net": -0.92,
+     "beat_nepse": true
     },
     {
      "sym": "PHCL",
      "close": 376.9,
-     "points": 8
+     "points": 8,
+     "gross": -5.03,
+     "net": -6.36,
+     "beat_nepse": false
     },
     {
      "sym": "HURJA",
      "close": 282.5,
-     "points": 8
+     "points": 8,
+     "gross": -5.28,
+     "net": -6.61,
+     "beat_nepse": false
     },
     {
      "sym": "GBIME",
      "close": 277.5,
-     "points": 8
+     "points": 8,
+     "gross": 1.89,
+     "net": 0.43,
+     "beat_nepse": true
     },
     {
      "sym": "LBBL",
      "close": 553.0,
-     "points": 8
+     "points": 8,
+     "gross": -7.77,
+     "net": -9.06,
+     "beat_nepse": false
     }
    ],
    "days_left": 1,
-   "status": "open: judged in 1 trading day"
+   "status": "judged",
+   "done": true,
+   "entry": "2026-12-01",
+   "exit": "2026-12-22",
+   "nepse": -2.27
   },
   {
    "signal": "2026-12-07",
@@ -112,8 +131,8 @@
      "points": 7
     }
    ],
-   "days_left": 6,
-   "status": "open: judged in 6 trading days"
+   "days_left": 5,
+   "status": "open: judged in 5 trading days"
   },
   {
    "signal": "2026-12-14",
@@ -144,8 +163,8 @@
      "points": 6
     }
    ],
-   "days_left": 11,
-   "status": "open: judged in 11 trading days"
+   "days_left": 10,
+   "status": "open: judged in 10 trading days"
   },
   {
    "signal": "2026-12-21",
@@ -176,8 +195,8 @@
      "points": 7
     }
    ],
-   "days_left": 16,
-   "status": "open: judged in 16 trading days"
+   "days_left": 15,
+   "status": "open: judged in 15 trading days"
   }
  ]
 }
