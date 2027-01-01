@@ -108,31 +108,50 @@
     {
      "sym": "GBIME",
      "close": 281.5,
-     "points": 8
+     "points": 8,
+     "gross": 6.0,
+     "net": 4.17,
+     "beat_nepse": true
     },
     {
      "sym": "ADBL",
      "close": 358.0,
-     "points": 8
+     "points": 8,
+     "gross": 0.11,
+     "net": -1.29,
+     "beat_nepse": true
     },
     {
      "sym": "SBI",
      "close": 428.0,
-     "points": 8
+     "points": 8,
+     "gross": -1.33,
+     "net": -2.71,
+     "beat_nepse": true
     },
     {
      "sym": "PCBL",
      "close": 281.2,
-     "points": 7
+     "points": 7,
+     "gross": -0.97,
+     "net": -2.36,
+     "beat_nepse": true
     },
     {
      "sym": "NBL",
      "close": 314.8,
-     "points": 7
+     "points": 7,
+     "gross": 0.64,
+     "net": -0.77,
+     "beat_nepse": true
     }
    ],
    "days_left": 1,
-   "status": "open: judged in 1 trading day"
+   "status": "judged",
+   "done": true,
+   "entry": "2026-12-08",
+   "exit": "2027-01-01",
+   "nepse": -2.58
   },
   {
    "signal": "2026-12-14",
@@ -163,8 +182,8 @@
      "points": 6
     }
    ],
-   "days_left": 6,
-   "status": "open: judged in 6 trading days"
+   "days_left": 5,
+   "status": "open: judged in 5 trading days"
   },
   {
    "signal": "2026-12-21",
@@ -195,8 +214,8 @@
      "points": 7
     }
    ],
-   "days_left": 11,
-   "status": "open: judged in 11 trading days"
+   "days_left": 10,
+   "status": "open: judged in 10 trading days"
   },
   {
    "signal": "2026-12-28",
@@ -227,8 +246,8 @@
      "points": 7
     }
    ],
-   "days_left": 14,
-   "status": "open: judged in 14 trading days"
+   "days_left": 13,
+   "status": "open: judged in 13 trading days"
   }
  ]
 }
